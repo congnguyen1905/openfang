@@ -1,50 +1,75 @@
-# Build
-/target
-**/*.rs.bk
-*.pdb
+```
+# Rust/Cargo specific
+target/
+Cargo.lock
+*.rs.bk
+*.rlib
+*.so
+*.dylib
+*.dll
 
-# Environment & secrets
-.env
-.env.*
-!.env.example
+# Dependencies
+**/node_modules/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.mypy_cache/
+**/.pytest_cache/
+**/.gradle/
+**/vendor/bundle
+**/vendor/cache
 
-# Database
-*.db
-*.db-shm
-*.db-wal
-*.sqlite
-*.sqlite3
+# Build artifacts
+**/build/
+**/dist/
+**/out/
+**/bin/
+**/obj/
 
-# User config (may contain API keys)
-config.toml
+# IDE and editor files
+**/.vscode/
+**/.idea/
+**/*.swp
+**/*.swo
+**/*.tmp
+**/Thumbs.db
+**/.DS_Store
 
-# Certificates & keys
-*.pem
-*.key
-*.cert
-*.p12
-*.pfx
+# Logs
+**/*.log
+**/logs/
 
-# Runtime artifacts
-collector_hand_state.json
-collector_knowledge_base.json
-predictions_database.json
-prediction_report_*.md
-BUILD_LOG.md
+# Environment
+**/.env
+**/.env.local
+**/*.env.*
 
-# OS
-.DS_Store
-._*
-Thumbs.db
+# Coverage
+**/coverage/
+**/htmlcov/
+**/.coverage
 
-# IDE & tools
-.idea/
-.vscode/
-.claude/
-*.swp
-*.swo
-*~
-.serena/
-
-# Personal deploy scripts
-scripts/deploy-remote.sh
+# Compressed files
+**/*.zip
+**/*.gz
+**/*.tar
+**/*.tgz
+**/*.bz2
+**/*.xz
+**/*.7z
+**/*.rar
+**/*.zst
+**/*.lz4
+**/*.lzh
+**/*.cab
+**/*.arj
+**/*.rpm
+**/*.deb
+**/*.Z
+**/*.lz
+**/*.lzo
+**/*.tar.gz
+**/*.tar.bz2
+**/*.tar.xz
+**/*.tar.zst
+```

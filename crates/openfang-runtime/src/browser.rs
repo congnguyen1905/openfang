@@ -779,7 +779,7 @@ fn chromium_candidates() -> Vec<String> {
         paths.push("/Applications/Brave Browser.app/Contents/MacOS/Brave Browser".into());
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     {
         paths.push("/usr/bin/google-chrome".into());
         paths.push("/usr/bin/google-chrome-stable".into());

@@ -794,7 +794,7 @@ pub fn open_verification_url(url: &str) -> bool {
     {
         std::process::Command::new("open").arg(url).spawn().is_ok()
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     {
         std::process::Command::new("xdg-open")
             .arg(url)
@@ -811,7 +811,7 @@ pub fn open_verification_url(url: &str) -> bool {
             .spawn()
             .is_ok()
     }
-    #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
+    #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows", target_os = "android")))]
     {
         let _ = url;
         false
