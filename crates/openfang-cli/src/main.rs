@@ -3101,7 +3101,7 @@ fn copy_to_clipboard(text: &str) -> bool {
             .map(|s| s.success())
             .unwrap_or(false)
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     {
         use std::io::Write as IoWrite;
         // Try xclip first, then xsel
@@ -3133,7 +3133,7 @@ fn copy_to_clipboard(text: &str) -> bool {
             .map(|s| s.success())
             .unwrap_or(false)
     }
-    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux", target_os = "android")))]
     {
         let _ = text;
         false
@@ -3153,7 +3153,7 @@ pub(crate) fn open_in_browser(url: &str) -> bool {
     {
         std::process::Command::new("open").arg(url).spawn().is_ok()
     }
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     {
         // Try multiple openers in order. xdg-open is the standard, but it
         // (or the browser it launches) can fail with EPERM in sandboxed
@@ -3181,7 +3181,7 @@ pub(crate) fn open_in_browser(url: &str) -> bool {
         }
         false
     }
-    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux", target_os = "android")))]
     {
         let _ = url;
         false
@@ -6940,7 +6940,7 @@ fn remove_autostart_entries(home: &std::path::Path) {
         }
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     {
         let desktop_file = home.join(".config/autostart/OpenFang.desktop");
         if desktop_file.exists() {

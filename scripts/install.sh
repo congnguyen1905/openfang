@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OpenFang installer — works on Linux, macOS, WSL
+# OpenFang installer — works on Linux, macOS, Android (Termux), WSL
 # Usage: curl -sSf https://openfang.sh | sh
 #
 # Environment variables:
@@ -21,6 +21,7 @@ detect_platform() {
     esac
     case "$OS" in
         linux) PLATFORM="${ARCH}-unknown-linux-gnu" ;;
+        android) PLATFORM="${ARCH}-linux-android" ;;
         darwin) PLATFORM="${ARCH}-apple-darwin" ;;
         mingw*|msys*|cygwin*)
             echo ""
